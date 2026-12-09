@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Programação Web Back-end — 2º e 3º semestre · Aulas</title>
-<meta name="description" content="As 13 aulas de Programação Web Back-end: Flask, Firebird, CRUD, API com JSON e MVC. prof.ª Lais Ribeiro Sinatra · DEV CODE">
+<meta name="description" content="As 16 aulas de Programação Web Back-end: Flask, Firebird, CRUD, API com JSON, MVC e segurança (CORS, JWT e cookies). prof.ª Lais Ribeiro Sinatra · DEV CODE">
 <style>
 :root{--bg:#f4efe6;--card:#fffdf9;--line:#e4d9c6;--tx:#1b1a17;--mut:#6c6255;--r:#d7141d;--rs:#fbe3e3;--t:#0a8a94;--ts:#dcf1f2;--a:#c26a00;--as:#fbecd6;--v:#5b3fa8;--vs:#ebe5f7;--term:#1e1f22;--wood:#8a5a2b}
 *{box-sizing:border-box}
@@ -132,12 +132,12 @@ kbd{background:#fff;border:1px solid var(--line);border-bottom-width:3px;border-
   <div>
     <span class="tag"><i></i> 2º e 3º semestre · DEV CODE</span>
     <h1><small>&gt; flask run --debug</small>Programação Web<br><em>Back-end</em></h1>
-    <p class="lead">Em 13 aulas, a turma monta uma <b>biblioteca de verdade</b>: um site com banco <b>Firebird</b>, o CRUD completo, uma <b>API em JSON</b> testada no Postman e tudo organizado em <b>MVC</b>.</p>
+    <p class="lead">Em 16 aulas, a turma monta uma <b>biblioteca de verdade</b>: um site com banco <b>Firebird</b>, o CRUD completo, uma <b>API em JSON</b> organizada em <b>MVC</b> e protegida com <b>CORS, JWT e cookies</b>.</p>
     <div class="ctas">
       <a class="cta" href="#aulas">Ver as aulas ↓</a>
       <a class="cta sec" href="#" id="sorteia">🎲 Me leva a uma aula</a>
     </div>
-    <div class="stack"><span>Python</span><span>Flask</span><span>Jinja</span><span>Firebird · fdb</span><span>HTML + CSS</span><span>jsonify</span><span>Postman</span><span>MVC</span><span>GitHub</span></div>
+    <div class="stack"><span>Python</span><span>Flask</span><span>Jinja</span><span>Firebird · fdb</span><span>HTML + CSS</span><span>jsonify</span><span>Postman</span><span>MVC</span><span>CORS</span><span>JWT</span><span>GitHub</span></div>
   </div>
 
   <div class="direita">
@@ -163,7 +163,7 @@ kbd{background:#fff;border:1px solid var(--line);border-bottom-width:3px;border-
   <div class="barra-in">
     <div class="chips" id="chips"></div>
     <input id="busca" type="search" placeholder="Buscar tema… (ex.: commit, jsonify, POST)" aria-label="Buscar aula">
-    <div class="prog"><span id="progTx">0 de 13 aulas dadas</span><div class="prog-b"><i id="progB"></i></div></div>
+    <div class="prog"><span id="progTx">0 de 16 aulas dadas</span><div class="prog-b"><i id="progB"></i></div></div>
   </div>
 </div>
 
@@ -180,7 +180,8 @@ const BLOCOS = [
   { nome: "Todas" },
   { nome: "Fundamentos", c: "#5b3fa8", cs: "#ebe5f7", sub: "aulas 01–04" },
   { nome: "Site com banco", c: "#d7141d", cs: "#fbe3e3", sub: "CRUD · aulas 05–08" },
-  { nome: "API com JSON", c: "#0a8a94", cs: "#dcf1f2", sub: "aulas 09–13" }
+  { nome: "API com JSON", c: "#0a8a94", cs: "#dcf1f2", sub: "aulas 09–13" },
+  { nome: "Segurança", c: "#c26a00", cs: "#fbecd6", sub: "aulas 14–16" }
 ];
 const AULAS = [
   [1, "O que é Back-end?", "Front × back, cliente e servidor: o que acontece \"por trás\" quando você clica.", [], "Back-end"],
@@ -195,7 +196,10 @@ const AULAS = [
   [3, "MVC", "config.py, main.py, models.py e view.py: cada coisa no seu lugar.", [], "MVC"],
   [3, "API · POST", "request.get_json(), INSERT e os códigos 201 e 400.", ["POST"], "POST"],
   [3, "API · PUT", "O id na URL, os dados no body, UPDATE e o 404.", ["PUT"], "PUT"],
-  [3, "API · DELETE + projeto final", "DELETE, o CRUD da API completo, o projeto final e o git push.", ["DELETE"], "DELETE"]
+  [3, "API · DELETE", "DELETE, o 404 e o CRUD da API completo no Postman.", ["DELETE"], "DELETE"],
+  [4, "CORS", "Funciona no Postman e quebra no navegador? Origem, preflight e flask-cors.", [], "CORS"],
+  [4, "JWT", "Login, token assinado com a SECRET_KEY, Bearer e rota protegida com 401.", ["POST"], "JWT"],
+  [4, "Cookies HttpOnly + projeto final", "LocalStorage × cofre, XSS, set_cookie, o projeto final e o git push.", ["POST"], "Cookies"]
 ];
 const url = n => `https://lais666.github.io/aula-${n}-pwb/`;
 const pad = i => String(i).padStart(2, "0");
@@ -210,7 +214,7 @@ let ultimo = 0;
 AULAS.forEach(([b, t, d, mets], i) => {
   const n = pad(i + 1), B = BLOCOS[b];
   if (b !== ultimo) { vazio.insertAdjacentHTML("beforebegin", `<div class="bloco-tit" data-b="${b}" style="--c:${B.c};--cs:${B.cs}"><h2>${B.nome}</h2><span>${B.sub}</span></div>`); ultimo = b; }
-  const badge = mets.length ? mets.map(m => `<span class="met ${m}">${m}</span>`).join("") : `<span class="met x">${b === 1 ? "teoria + prática" : "organização"}</span>`;
+  const badge = mets.length ? mets.map(m => `<span class="met ${m}">${m}</span>`).join("") : `<span class="met x">${b === 1 ? "teoria + prática" : b === 4 ? "segurança" : "organização"}</span>`;
   vazio.insertAdjacentHTML("beforebegin", `<article class="card${dadas.has(n) ? " dada" : ""}" id="a${n}" data-b="${b}" data-n="${n}" style="--c:${B.c};--cs:${B.cs}">
     <div class="carimbo">✓ DADA</div>
     <div class="topo"><div class="num">${n}</div><div><div class="blk">Aula ${n} · ${B.nome}</div><h3>${esc(t)}</h3></div></div>
@@ -231,7 +235,7 @@ AULAS.forEach(([b, t, , , curto], i) => {
   el.innerHTML = `<i class="marca"></i><b>${n}</b><span>${esc(curto)}</span>`;
   el.setAttribute("aria-label", `Aula ${n}: ${t}`);
   el.dataset.n = n; el.dataset.t = t;
-  (i < 7 ? $("p1") : $("p2")).append(el); livros.push(el);
+  (i < 8 ? $("p1") : $("p2")).append(el); livros.push(el);
   el.onclick = () => irPara(n);
 });
 const dica = document.createElement("div"); dica.className = "dica"; document.body.append(dica);
@@ -247,9 +251,9 @@ function irPara(n) {
 
 /* ===== progresso ===== */
 const prog = () => {
-  $("progTx").textContent = `${dadas.size} de 13 aulas dadas`;
-  $("progB").style.width = (dadas.size / 13 * 100) + "%";
-  $("estN").textContent = dadas.size ? `${dadas.size}/13 marcadas 🔖` : "passe o mouse nos livros";
+  $("progTx").textContent = `${dadas.size} de 16 aulas dadas`;
+  $("progB").style.width = (dadas.size / 16 * 100) + "%";
+  $("estN").textContent = dadas.size ? `${dadas.size}/16 marcadas 🔖` : "passe o mouse nos livros";
   localStorage.setItem("pwb-dadas", JSON.stringify([...dadas]));
 };
 cards.forEach((c, i) => c.querySelector("input").onchange = e => {
@@ -257,7 +261,7 @@ cards.forEach((c, i) => c.querySelector("input").onchange = e => {
   c.classList.toggle("dada", e.target.checked); livros[i].classList.toggle("dada", e.target.checked);
   if (e.target.checked) { livros[i].classList.remove("cai"); void livros[i].offsetWidth; livros[i].classList.add("cai"); }
   prog();
-  if (dadas.size === 13 && e.target.checked) { festa(); termLog(`<span class="c"># 13/13 aulas dadas</span>\n<span class="s">201 CREATED</span> {"message": "Turma formada com sucesso! 🎓"}`); }
+  if (dadas.size === 16 && e.target.checked) { festa(); termLog(`<span class="c"># 16/16 aulas dadas</span>\n<span class="s">201 CREATED</span> {"message": "Turma formada com sucesso! 🎓"}`); }
 });
 prog();
 
@@ -286,11 +290,11 @@ function responde(m, u) {
   u = u.trim().replace(/\/+$/, "") || "/";
   let st, corpo, extra = "";
   const mt = u.match(/^\/aula\/(\d+)$/), aula = mt ? AULAS[+mt[1] - 1] : null;
-  if (m === "GET" && (u === "/aulas" || u === "/")) { st = "200 OK"; corpo = { mensagem: "Lista de Aulas", total: 13, aulas: AULAS.map((a, i) => `${pad(i + 1)} ${a[1]}`) }; }
+  if (m === "GET" && (u === "/aulas" || u === "/")) { st = "200 OK"; corpo = { mensagem: "Lista de Aulas", total: 16, aulas: AULAS.map((a, i) => `${pad(i + 1)} ${a[1]}`) }; }
   else if (m === "GET" && mt && aula) { const n = pad(+mt[1]); st = "200 OK"; corpo = { id_aula: +mt[1], titulo: aula[1], bloco: BLOCOS[aula[0]].nome, metodos: aula[3] }; extra = `\n<a href="${url(n)}" target="_blank" rel="noopener">↗ abrir os slides da aula ${n}</a>`; irPara(n); }
   else if (m === "GET" && mt) { st = "404 NOT FOUND"; corpo = { error: "Aula não encontrada" }; }
   else if (m === "GET" && u === "/livro") { st = "200 OK"; corpo = { mensagem: "Lista de Livros", livros: [{ id_livro: 1, titulo: "Jogador Número 1" }, { id_livro: 2, titulo: "Divergente" }, { id_livro: 3, titulo: "Aurora Rising" }] }; }
-  else if (m === "GET" && u === "/turma") { st = "200 OK"; corpo = { aulas_dadas: dadas.size, faltam: 13 - dadas.size, status: dadas.size === 13 ? "formada 🎓" : "em andamento" }; }
+  else if (m === "GET" && u === "/turma") { st = "200 OK"; corpo = { aulas_dadas: dadas.size, faltam: 16 - dadas.size, status: dadas.size === 16 ? "formada 🎓" : "em andamento" }; }
   else if (m === "POST" && u === "/aulas") { st = "403 FORBIDDEN"; corpo = { error: "Só a prof.ª Lais cadastra aulas 😉" }; }
   else if (m === "DELETE" && mt) { st = "400 BAD REQUEST"; corpo = { error: "Nem tente: aula dada não se apaga! 📚" }; }
   else if (m === "PUT" && mt && aula) { const n = pad(+mt[1]); const marcar = !dadas.has(n); const cb = $("a" + n).querySelector("input"); cb.checked = marcar; cb.onchange({ target: cb }); st = "200 OK"; corpo = { message: marcar ? "Aula marcada como dada!" : "Marcação removida", id_aula: +mt[1] }; }
