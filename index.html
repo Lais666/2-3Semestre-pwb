@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programação Web Back-end — 2º e 3º semestre · Aulas</title>
+<meta name="description" content="As 13 aulas de Programação Web Back-end: Flask, Firebird, CRUD, API com JSON e MVC. prof.ª Lais Ribeiro Sinatra · DEV CODE">
+<style>
+:root{--bg:#f4efe6;--card:#fffdf9;--line:#e4d9c6;--tx:#1b1a17;--mut:#6c6255;--r:#d7141d;--rs:#fbe3e3;--t:#0a8a94;--ts:#dcf1f2;--a:#c26a00;--as:#fbecd6;--v:#5b3fa8;--vs:#ebe5f7;--term:#1e1f22;--wood:#8a5a2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+code,kbd,.mono{font-family:Consolas,"JetBrains Mono",monospace}
+::selection{background:var(--r);color:#fff}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;padding:56px clamp(20px,5vw,72px) 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(86vh,720px);background:radial-gradient(1200px 500px at 85% 10%,#fff8ec 0,transparent 60%),var(--bg)}
+.hero::before{content:"{ } [ ] < / > ; ( )";position:absolute;inset:auto -5% 8% auto;font:700 160px/1 Consolas,monospace;color:#e9dfcd;letter-spacing:.1em;white-space:nowrap;transform:rotate(-8deg);pointer-events:none;opacity:.55}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--r);background:var(--rs);padding:6px 14px;border-radius:99px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--r);animation:pisca 1.4s infinite}
+@keyframes pisca{50%{opacity:.25}}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(44px,6.2vw,82px);line-height:.95;margin:18px 0 16px;letter-spacing:-.025em}
+h1 em{font-style:italic;font-weight:400;color:var(--r)}
+h1 small{display:block;font:600 clamp(14px,1.4vw,17px)/1.3 Consolas,monospace;letter-spacing:0;color:var(--t);margin-bottom:10px}
+.lead{font-size:19px;line-height:1.55;color:var(--mut);margin:0 0 24px;max-width:560px}
+.lead b{color:var(--tx)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:inline-flex;gap:10px;align-items:center;background:var(--r);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;box-shadow:0 8px 20px #d7141d40;transition:.2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px #d7141d5c}
+.cta.sec{background:#fff;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.cta.sec:hover{border-color:var(--tx)}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.stack span{font:600 13px Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--mut)}
+
+/* ===== ESTANTE ===== */
+.direita{position:relative;display:flex;flex-direction:column;gap:18px}
+.estante{position:relative;background:linear-gradient(#6b4320,#7a4c24);border-radius:14px;padding:16px 18px 0;box-shadow:0 24px 50px #3b230f40, inset 0 0 0 6px #5c3818}
+.estante h3{margin:0 0 6px;font:700 12px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#f3d7ad;display:flex;justify-content:space-between}
+.prat{display:flex;align-items:flex-end;gap:5px;height:178px;padding:0 6px;border-bottom:14px solid #4a2c12;margin-bottom:16px;position:relative}
+.prat::after{content:"";position:absolute;left:-18px;right:-18px;bottom:-14px;height:6px;background:#3a2210}
+.liv{position:relative;flex:1 1 0;max-width:62px;border-radius:5px 5px 2px 2px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;box-shadow:inset -7px 0 0 #00000026, inset 3px 0 0 #ffffff26;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .2s;outline:none;border:0;font:inherit}
+.liv::before,.liv::after{content:"";position:absolute;left:4px;right:7px;height:3px;background:#ffffff55;border-radius:2px}
+.liv::before{top:30px}.liv::after{bottom:34px}
+.liv b{font:800 15px Consolas,monospace;writing-mode:horizontal-tb}
+.liv span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12.5px/1 "Segoe UI",sans-serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:104px}
+.liv:hover,.liv:focus-visible{transform:translateY(-16px) rotate(-3deg);filter:brightness(1.1)}
+.liv.dada::before{background:#ffd54a}
+.liv.dada .marca{display:block}
+.marca{display:none;position:absolute;top:-10px;right:6px;width:12px;height:26px;background:#ffd54a;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.liv.cai{animation:cai .9s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes cai{30%{transform:translateY(-30px) rotate(-12deg)}100%{transform:translateY(0) rotate(0)}}
+.dica{position:absolute;z-index:6;pointer-events:none;background:var(--tx);color:#fff;font:600 13px "Segoe UI";padding:8px 12px;border-radius:10px;white-space:nowrap;opacity:0;transform:translate(-50%,-6px);transition:opacity .15s}
+.dica.on{opacity:1}
+.dica small{display:block;color:#f3d7ad;font:600 11px Consolas,monospace}
+
+/* ===== TERMINAL ===== */
+.term{background:var(--term);border-radius:14px;box-shadow:0 18px 40px #0003;overflow:hidden;font:14px/1.55 Consolas,monospace;color:#e8e8e8}
+.term-top{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#2b2c30;font:600 12px Consolas,monospace;color:#aaa}
+.term-top i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term-top i:nth-child(2){background:#febc2e}.term-top i:nth-child(3){background:#28c840}
+.term-top span{margin-left:8px}
+.term-out{height:168px;overflow:auto;padding:12px 16px;white-space:pre-wrap;scroll-behavior:smooth}
+.term-out .k{color:#8fd3ff}.term-out .s{color:#9fe3a8}.term-out .n{color:#ffc978}.term-out .e{color:#ff8a8f}.term-out .c{color:#777}
+.term-out a{color:#ffc978}
+.term-in{display:flex;align-items:center;gap:8px;border-top:1px solid #333;padding:10px 14px}
+.term-in select{background:#2b2c30;color:#9fe3a8;border:0;border-radius:6px;font:700 13px Consolas,monospace;padding:5px}
+.term-in input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:14px Consolas,monospace}
+.term-in button{background:var(--t);color:#fff;border:0;border-radius:7px;font:700 13px "Segoe UI";padding:6px 12px;cursor:pointer}
+.atalhos{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+.atalhos button{background:#2b2c30;color:#c9ccc5;border:1px solid #3a3b40;border-radius:6px;font:12px Consolas,monospace;padding:4px 8px;cursor:pointer}
+.atalhos button:hover{color:#fff;border-color:#888}
+
+/* ===== BARRA ===== */
+.barra{position:sticky;top:0;z-index:5;background:#f4efe6e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.barra-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--mut);padding:8px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;transition:.2s;display:inline-flex;gap:7px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#999)}
+.chip:hover{border-color:var(--tx);color:var(--tx)}
+.chip.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+#busca{flex:1;min-width:180px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font:inherit;font-size:14px;outline:none}
+#busca:focus{border-color:var(--tx)}
+.prog{min-width:200px;font-size:13px;color:var(--mut)}
+.prog-b{height:8px;background:#e8dfcf;border-radius:4px;overflow:hidden;margin-top:5px}
+.prog-b i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--t),var(--r));transition:width .5s}
+
+/* ===== TRILHA (blocos) ===== */
+.bloco-tit{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:18px 0 0}
+.bloco-tit h2{margin:0;font:700 26px Georgia,serif}
+.bloco-tit span{font:600 13px Consolas,monospace;color:var(--c);background:var(--cs);padding:4px 10px;border-radius:99px}
+.bloco-tit::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ===== CARDS ===== */
+main{max-width:1180px;margin:0 auto;padding:16px 24px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,box-shadow .25s,border-color .25s;overflow:hidden}
+.card.vis{opacity:1;transform:none}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.card:hover{box-shadow:0 14px 34px #3b230f1f;border-color:#cdbfa6}
+.card.brilha{animation:brilha 1.4s}
+@keyframes brilha{0%,60%{box-shadow:0 0 0 4px var(--c)}}
+.topo{display:flex;gap:14px;align-items:center}
+.num{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font:800 22px Consolas,monospace;background:var(--cs);color:var(--c)}
+.blk{font:600 12px Consolas,monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.card h3{margin:2px 0 0;font:700 21px/1.2 Georgia,serif}
+.card p{margin:0;color:var(--mut);line-height:1.5;font-size:15px}
+.mets{display:flex;gap:6px;flex-wrap:wrap}
+.met{font:800 11.5px Consolas,monospace;padding:3px 8px;border-radius:6px;color:#fff}
+.met.GET{background:#128a4a}.met.POST{background:#c26a00}.met.PUT{background:#2f6fb5}.met.DELETE{background:#d7141d}.met.x{background:#e8dfcf;color:var(--mut)}
+.acoes{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px}
+.abrir{display:inline-flex;gap:8px;align-items:center;background:var(--tx);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;transition:.2s}
+.abrir:hover{background:var(--r)}
+.feita{display:flex;gap:7px;align-items:center;font-size:13.5px;color:var(--mut);cursor:pointer;user-select:none}
+.feita input{width:17px;height:17px;accent-color:var(--t);cursor:pointer}
+.carimbo{position:absolute;top:16px;right:-6px;transform:rotate(12deg) scale(0);font:800 12px Consolas,monospace;letter-spacing:.1em;color:var(--t);border:2px solid var(--t);padding:4px 10px;border-radius:4px;background:#fffdf9;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.card.dada .carimbo{transform:rotate(12deg) scale(1)}
+.card.hide{display:none}
+.vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px;display:none}
+.vazio code{background:#fff;border:1px solid var(--line);padding:2px 8px;border-radius:6px;color:var(--r)}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;color:var(--mut);font-size:14px;padding:28px 20px 40px;border-top:1px solid var(--line)}
+footer p{margin:6px 0}
+kbd{background:#fff;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:12px}
+.confete{position:fixed;width:9px;height:14px;z-index:20;pointer-events:none;border-radius:2px}
+
+@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:auto}.hero::before{display:none}.prat{height:150px}.liv span{font-size:11px;max-height:84px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div>
+    <span class="tag"><i></i> 2º e 3º semestre · DEV CODE</span>
+    <h1><small>&gt; flask run --debug</small>Programação Web<br><em>Back-end</em></h1>
+    <p class="lead">Em 13 aulas, a turma monta uma <b>biblioteca de verdade</b>: um site com banco <b>Firebird</b>, o CRUD completo, uma <b>API em JSON</b> testada no Postman e tudo organizado em <b>MVC</b>.</p>
+    <div class="ctas">
+      <a class="cta" href="#aulas">Ver as aulas ↓</a>
+      <a class="cta sec" href="#" id="sorteia">🎲 Me leva a uma aula</a>
+    </div>
+    <div class="stack"><span>Python</span><span>Flask</span><span>Jinja</span><span>Firebird · fdb</span><span>HTML + CSS</span><span>jsonify</span><span>Postman</span><span>MVC</span><span>GitHub</span></div>
+  </div>
+
+  <div class="direita">
+    <div class="estante" id="estante">
+      <h3><span>📚 a estante do curso</span><span id="estN">passe o mouse nos livros</span></h3>
+      <div class="prat" id="p1"></div>
+      <div class="prat" id="p2"></div>
+    </div>
+    <div class="term" id="term">
+      <div class="term-top"><i></i><i></i><i></i><span>API do curso · 127.0.0.1:5000</span></div>
+      <div class="term-out" id="tOut"></div>
+      <div class="term-in">
+        <select id="tM" aria-label="Método"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
+        <input id="tU" value="/aulas" spellcheck="false" aria-label="URL">
+        <button id="tGo">Send</button>
+      </div>
+      <div class="atalhos" id="tAt"></div>
+    </div>
+  </div>
+</section>
+
+<div class="barra" id="aulas">
+  <div class="barra-in">
+    <div class="chips" id="chips"></div>
+    <input id="busca" type="search" placeholder="Buscar tema… (ex.: commit, jsonify, POST)" aria-label="Buscar aula">
+    <div class="prog"><span id="progTx">0 de 13 aulas dadas</span><div class="prog-b"><i id="progB"></i></div></div>
+  </div>
+</div>
+
+<main id="lista"><div class="vazio" id="vazio">Nenhuma aula com esse tema. <code>404 Not Found</code> 🔎</div></main>
+
+<footer>
+  <p>Dentro dos slides: <kbd>←</kbd> <kbd>→</kbd> navegam, <kbd>O</kbd> mostra a visão geral e <kbd>F</kbd> deixa em tela cheia.</p>
+  <p>Aqui: aperte <kbd>1</kbd>…<kbd>9</kbd> para abrir a aula · <kbd>/</kbd> para buscar.</p>
+  <p class="mono" style="margin-top:14px">prof.ª Lais Ribeiro Sinatra · DEV CODE</p>
+</footer>
+
+<script>
+const BLOCOS = [
+  { nome: "Todas" },
+  { nome: "Fundamentos", c: "#5b3fa8", cs: "#ebe5f7", sub: "aulas 01–04" },
+  { nome: "Site com banco", c: "#d7141d", cs: "#fbe3e3", sub: "CRUD · aulas 05–08" },
+  { nome: "API com JSON", c: "#0a8a94", cs: "#dcf1f2", sub: "aulas 09–13" }
+];
+const AULAS = [
+  [1, "O que é Back-end?", "Front × back, cliente e servidor: o que acontece \"por trás\" quando você clica.", [], "Back-end"],
+  [1, "Preparando o ambiente", "Python, PyCharm, ambiente virtual e o primeiro Flask rodando.", [], "Ambiente"],
+  [1, "HTTP de verdade", "Requisição, resposta, métodos e status: a conversa entre navegador e servidor.", [], "HTTP"],
+  [1, "POO em visão geral + JSON", "Uma passada rápida por objetos e o formato JSON, sempre com jsonify.", [], "JSON"],
+  [2, "CRUD · Read", "O banco Firebird, a tabela LIVROS, SELECT, fetchall e a lista de livros no site.", ["GET"], "Read"],
+  [2, "CRUD · Create", "Formulário, request.form, INSERT, commit, flash e redirect.", ["POST"], "Create"],
+  [2, "CRUD · Update", "/editar/<id>, fetchone, formulário preenchido e UPDATE com WHERE.", ["GET", "POST"], "Update"],
+  [2, "CRUD · Delete", "Botão Deletar, try / except / finally, rollback e o CRUD completo.", ["POST"], "Delete"],
+  [3, "API · introdução + GET", "Web service, REST, JSON e a primeira rota GET /livro testada no Postman.", ["GET"], "API GET"],
+  [3, "MVC", "config.py, main.py, models.py e view.py: cada coisa no seu lugar.", [], "MVC"],
+  [3, "API · POST", "request.get_json(), INSERT e os códigos 201 e 400.", ["POST"], "POST"],
+  [3, "API · PUT", "O id na URL, os dados no body, UPDATE e o 404.", ["PUT"], "PUT"],
+  [3, "API · DELETE + projeto final", "DELETE, o CRUD da API completo, o projeto final e o git push.", ["DELETE"], "DELETE"]
+];
+const url = n => `https://lais666.github.io/aula-${n}-pwb/`;
+const pad = i => String(i).padStart(2, "0");
+const $ = id => document.getElementById(id);
+const sem = s => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const dadas = new Set(JSON.parse(localStorage.getItem("pwb-dadas") || "[]"));
+
+/* ===== cards em blocos ===== */
+const L = $("lista"), vazio = $("vazio");
+let ultimo = 0;
+AULAS.forEach(([b, t, d, mets], i) => {
+  const n = pad(i + 1), B = BLOCOS[b];
+  if (b !== ultimo) { vazio.insertAdjacentHTML("beforebegin", `<div class="bloco-tit" data-b="${b}" style="--c:${B.c};--cs:${B.cs}"><h2>${B.nome}</h2><span>${B.sub}</span></div>`); ultimo = b; }
+  const badge = mets.length ? mets.map(m => `<span class="met ${m}">${m}</span>`).join("") : `<span class="met x">${b === 1 ? "teoria + prática" : "organização"}</span>`;
+  vazio.insertAdjacentHTML("beforebegin", `<article class="card${dadas.has(n) ? " dada" : ""}" id="a${n}" data-b="${b}" data-n="${n}" style="--c:${B.c};--cs:${B.cs}">
+    <div class="carimbo">✓ DADA</div>
+    <div class="topo"><div class="num">${n}</div><div><div class="blk">Aula ${n} · ${B.nome}</div><h3>${esc(t)}</h3></div></div>
+    <p>${esc(d)}</p>
+    <div class="mets">${badge}</div>
+    <div class="acoes"><a class="abrir" href="${url(n)}" target="_blank" rel="noopener">Abrir slides ↗</a>
+    <label class="feita"><input type="checkbox"${dadas.has(n) ? " checked" : ""}> já dei esta</label></div></article>`);
+});
+const cards = [...L.querySelectorAll(".card")], tits = [...L.querySelectorAll(".bloco-tit")];
+
+/* ===== estante ===== */
+const livros = [];
+AULAS.forEach(([b, t, , , curto], i) => {
+  const n = pad(i + 1), B = BLOCOS[b];
+  const el = document.createElement("button");
+  el.className = "liv" + (dadas.has(n) ? " dada" : "");
+  el.style.background = B.c; el.style.height = (128 + ((i * 37) % 40)) + "px";
+  el.innerHTML = `<i class="marca"></i><b>${n}</b><span>${esc(curto)}</span>`;
+  el.setAttribute("aria-label", `Aula ${n}: ${t}`);
+  el.dataset.n = n; el.dataset.t = t;
+  (i < 7 ? $("p1") : $("p2")).append(el); livros.push(el);
+  el.onclick = () => irPara(n);
+});
+const dica = document.createElement("div"); dica.className = "dica"; document.body.append(dica);
+livros.forEach(l => {
+  l.onmouseenter = l.onfocus = () => { const r = l.getBoundingClientRect(); dica.innerHTML = `<small>AULA ${l.dataset.n}${dadas.has(l.dataset.n) ? " · ✓ dada" : ""}</small>${esc(l.dataset.t)}`; dica.style.left = (r.left + r.width / 2 + scrollX) + "px"; dica.style.top = (r.top + scrollY - 46) + "px"; dica.classList.add("on"); };
+  l.onmouseleave = l.onblur = () => dica.classList.remove("on");
+});
+function irPara(n) {
+  const c = $("a" + n); if (c.classList.contains("hide")) { filtroBloco(0); $("busca").value = ""; q = ""; filtra(); }
+  c.scrollIntoView({ behavior: "smooth", block: "center" });
+  c.classList.remove("brilha"); void c.offsetWidth; c.classList.add("brilha");
+}
+
+/* ===== progresso ===== */
+const prog = () => {
+  $("progTx").textContent = `${dadas.size} de 13 aulas dadas`;
+  $("progB").style.width = (dadas.size / 13 * 100) + "%";
+  $("estN").textContent = dadas.size ? `${dadas.size}/13 marcadas 🔖` : "passe o mouse nos livros";
+  localStorage.setItem("pwb-dadas", JSON.stringify([...dadas]));
+};
+cards.forEach((c, i) => c.querySelector("input").onchange = e => {
+  const n = c.dataset.n; e.target.checked ? dadas.add(n) : dadas.delete(n);
+  c.classList.toggle("dada", e.target.checked); livros[i].classList.toggle("dada", e.target.checked);
+  if (e.target.checked) { livros[i].classList.remove("cai"); void livros[i].offsetWidth; livros[i].classList.add("cai"); }
+  prog();
+  if (dadas.size === 13 && e.target.checked) { festa(); termLog(`<span class="c"># 13/13 aulas dadas</span>\n<span class="s">201 CREATED</span> {"message": "Turma formada com sucesso! 🎓"}`); }
+});
+prog();
+
+/* ===== filtros e busca ===== */
+let bloco = 0, q = "";
+const C = $("chips");
+const filtroBloco = i => { bloco = i; [...C.children].forEach((x, j) => x.classList.toggle("on", j === i)); filtra(); };
+BLOCOS.forEach((B, i) => { const b = document.createElement("button"); b.className = "chip" + (i ? "" : " on"); b.style.setProperty("--c", B.c || "#999"); b.innerHTML = (i ? "<i></i>" : "") + B.nome; b.onclick = () => filtroBloco(i); C.append(b); });
+$("busca").oninput = e => { q = sem(e.target.value.trim()); filtra(); };
+function filtra() {
+  let v = 0; const vis = new Set();
+  cards.forEach(c => { const ok = (!bloco || c.dataset.b == bloco) && sem(c.textContent).includes(q); c.classList.toggle("hide", !ok); if (ok) { v++; vis.add(c.dataset.b); } });
+  tits.forEach(t => t.style.display = vis.has(t.dataset.b) ? "" : "none");
+  vazio.style.display = v ? "none" : "block";
+}
+
+/* ===== entrada escalonada ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = cards.indexOf(e.target); setTimeout(() => e.target.classList.add("vis"), (i % 3) * 90); io.unobserve(e.target); } }), { threshold: .12 });
+cards.forEach(c => io.observe(c));
+
+/* ===== terminal: a "API do curso" ===== */
+const out = $("tOut");
+const cor = o => esc(JSON.stringify(o, null, 2)).replace(/&quot;([^&]*)&quot;:/g, '<span class="k">"$1"</span>:').replace(/: &quot;([^&]*)&quot;/g, ': <span class="s">"$1"</span>').replace(/: (\d+)/g, ': <span class="n">$1</span>');
+function termLog(h) { out.insertAdjacentHTML("beforeend", (out.innerHTML ? "\n" : "") + h); out.scrollTop = out.scrollHeight; }
+function responde(m, u) {
+  u = u.trim().replace(/\/+$/, "") || "/";
+  let st, corpo, extra = "";
+  const mt = u.match(/^\/aula\/(\d+)$/), aula = mt ? AULAS[+mt[1] - 1] : null;
+  if (m === "GET" && (u === "/aulas" || u === "/")) { st = "200 OK"; corpo = { mensagem: "Lista de Aulas", total: 13, aulas: AULAS.map((a, i) => `${pad(i + 1)} ${a[1]}`) }; }
+  else if (m === "GET" && mt && aula) { const n = pad(+mt[1]); st = "200 OK"; corpo = { id_aula: +mt[1], titulo: aula[1], bloco: BLOCOS[aula[0]].nome, metodos: aula[3] }; extra = `\n<a href="${url(n)}" target="_blank" rel="noopener">↗ abrir os slides da aula ${n}</a>`; irPara(n); }
+  else if (m === "GET" && mt) { st = "404 NOT FOUND"; corpo = { error: "Aula não encontrada" }; }
+  else if (m === "GET" && u === "/livro") { st = "200 OK"; corpo = { mensagem: "Lista de Livros", livros: [{ id_livro: 1, titulo: "Jogador Número 1" }, { id_livro: 2, titulo: "Divergente" }, { id_livro: 3, titulo: "Aurora Rising" }] }; }
+  else if (m === "GET" && u === "/turma") { st = "200 OK"; corpo = { aulas_dadas: dadas.size, faltam: 13 - dadas.size, status: dadas.size === 13 ? "formada 🎓" : "em andamento" }; }
+  else if (m === "POST" && u === "/aulas") { st = "403 FORBIDDEN"; corpo = { error: "Só a prof.ª Lais cadastra aulas 😉" }; }
+  else if (m === "DELETE" && mt) { st = "400 BAD REQUEST"; corpo = { error: "Nem tente: aula dada não se apaga! 📚" }; }
+  else if (m === "PUT" && mt && aula) { const n = pad(+mt[1]); const marcar = !dadas.has(n); const cb = $("a" + n).querySelector("input"); cb.checked = marcar; cb.onchange({ target: cb }); st = "200 OK"; corpo = { message: marcar ? "Aula marcada como dada!" : "Marcação removida", id_aula: +mt[1] }; }
+  else { st = "404 NOT FOUND"; corpo = { error: `Rota não existe: ${m} ${u}` }; }
+  const ok = st.startsWith("2");
+  termLog(`<span class="c">$</span> <span class="k">${m}</span> ${esc(u)}\n<span class="${ok ? "s" : "e"}">${st}</span>\n${cor(corpo)}${extra}`);
+}
+const ATALHOS = [["GET", "/aulas"], ["GET", "/aula/6"], ["GET", "/aula/42"], ["PUT", "/aula/1"], ["GET", "/turma"], ["POST", "/aulas"], ["GET", "/livro"]];
+ATALHOS.forEach(([m, u]) => { const b = document.createElement("button"); b.textContent = `${m} ${u}`; b.onclick = () => { $("tM").value = m; $("tU").value = u; responde(m, u); }; $("tAt").append(b); });
+$("tGo").onclick = () => responde($("tM").value, $("tU").value);
+$("tU").onkeydown = e => { if (e.key === "Enter") responde($("tM").value, $("tU").value); };
+termLog(`<span class="c"># Esta é uma API de mentirinha, igual às da aula.</span>\n<span class="c"># Teste: GET /aula/5 · PUT /aula/1 marca a aula como dada.</span>\n<span class="c">* Running on</span> <span class="k">http://127.0.0.1:5000</span> <span class="s">(debug)</span>`);
+
+/* ===== sorteio ===== */
+$("sorteia").onclick = e => { e.preventDefault(); const pend = AULAS.map((_, i) => pad(i + 1)).filter(n => !dadas.has(n)); const lista = pend.length ? pend : AULAS.map((_, i) => pad(i + 1)); const n = lista[Math.floor(Math.random() * lista.length)]; $("tM").value = "GET"; $("tU").value = `/aula/${+n}`; responde("GET", `/aula/${+n}`); const l = livros[+n - 1]; l.classList.remove("cai"); void l.offsetWidth; l.classList.add("cai"); };
+
+/* ===== atalhos de teclado ===== */
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "/") { e.preventDefault(); $("busca").focus(); return; }
+  const k = "123456789".indexOf(e.key); if (k >= 0) window.open(url(pad(k + 1)), "_blank");
+});
+
+/* ===== confete ===== */
+function festa() {
+  const cores = ["#d7141d", "#0a8a94", "#c26a00", "#5b3fa8", "#ffd54a"];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement("i"); c.className = "confete"; c.style.background = cores[i % 5];
+    c.style.left = Math.random() * innerWidth + "px"; c.style.top = "-20px"; document.body.append(c);
+    c.animate([{ transform: "translateY(0) rotate(0)" }, { transform: `translate(${(Math.random() - .5) * 200}px, ${innerHeight + 40}px) rotate(${Math.random() * 720}deg)` }], { duration: 1800 + Math.random() * 1400, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => c.remove();
+  }
+}
+</script>
+</body>
+</html>
